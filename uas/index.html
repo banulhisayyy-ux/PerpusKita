@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PerpusKita - Manajemen & Visualisasi Algoritma Perpustakaan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- SVG Book Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>PerpusKita</h1>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item active" data-pane="dashboard-pane">
+            <button>
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              Dashboard
+            </button>
+          </li>
+          <li class="nav-item" data-pane="visualizer-pane">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5zm4 4h-2v-5h2v5zm0-7h-2V7h2v2z"/></svg>
+              Visualisator Sort & Search
+            </button>
+          </li>
+          <li class="nav-item" data-pane="queue-stack-pane">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M4 18h16v-2H4v2zm0-5h16v-2H4v2zm0-7v2h16V6H4z"/></svg>
+              Antrean & Tumpukan
+            </button>
+          </li>
+          <li class="nav-item" data-pane="category-tree-pane">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10H9v-3H2v8h7v-3h2v3h7v-8h-7v-2h2v-3h2v3h7z"/></svg>
+              Pohon Kategori (DFS)
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="assignment-badge">
+          <strong>Tugas akhir</strong>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">By: Atha, Hanung, Jona</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <h2 id="page-title">Dashboard Perpustakaan</h2>
+
+      </header>
+
+      <!-- PANELS -->
+
+      <!-- 1. DASHBOARD PANE -->
+      <section id="dashboard-pane" class="content-pane active">
+        <!-- Stat Cards -->
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-total-books">0</h3>
+              <p>Total Koleksi Buku</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5V6H9v9.5a3 3 0 0 0 6 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-borrowed-books">0</h3>
+              <p>Sedang Dipinjam</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-categories">0</h3>
+              <p>Kategori Cabang</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.83 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-reservations">0</h3>
+              <p>Antrean Reservasi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Operations Panel -->
+        <div class="section-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <h3>Daftar Koleksi Buku</h3>
+            </div>
+            <button class="btn btn-primary" id="btn-open-add-modal">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Tambah Buku Baru
+            </button>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="form-row" style="margin-bottom: 20px;">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="dashboard-search-input" placeholder="Cari buku berdasarkan judul, penulis, atau kategori...">
+            </div>
+            <select class="custom-select" id="dashboard-search-key">
+              <option value="all">Semua Kolom</option>
+              <option value="title">Judul</option>
+              <option value="author">Penulis</option>
+              <option value="category">Kategori</option>
+            </select>
+            <select class="custom-select" id="dashboard-sort-key">
+              <option value="id">Urutkan ID (Asc)</option>
+              <option value="year">Urutkan Tahun (Asc)</option>
+              <option value="title">Urutkan Judul (A-Z)</option>
+            </select>
+            <button class="btn btn-secondary" id="btn-dashboard-sort">Urutkan</button>
+          </div>
+
+          <!-- Books Table -->
+          <div class="table-container">
+            <table class="custom-table" id="dashboard-books-table">
+              <thead>
+                <tr>
+                  <th>ID Buku</th>
+                  <th>Judul Buku</th>
+                  <th>Penulis</th>
+                  <th>Tahun Terbit</th>
+                  <th>Kategori</th>
+                  <th>ISBN</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-books-tbody">
+                <!-- Dinamis dari JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. VISUALIZER PANE -->
+      <section id="visualizer-pane" class="content-pane">
+        <div class="visualizer-container">
+          <!-- Controls Panel -->
+          <div class="visualizer-controls">
+            <div class="control-group">
+              <span class="control-label">Algoritma:</span>
+              <select class="custom-select" id="visualizer-algo-select">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="quick">Quick Sort</option>
+                <option value="binary">Binary Search (Array harus Terurut!)</option>
+              </select>
+            </div>
+
+            <div class="control-group" id="visualizer-sort-field-group">
+              <span class="control-label">Kunci Pengurutan:</span>
+              <select class="custom-select" id="visualizer-key-select">
+                <option value="id">ID Buku (Angka)</option>
+                <option value="year">Tahun Terbit (Angka)</option>
+                <option value="title">Judul Buku (String)</option>
+              </select>
+            </div>
+
+            <div class="control-group" id="visualizer-search-input-group" style="display: none;">
+              <span class="control-label">Cari ID/Teks:</span>
+              <div class="search-input-wrapper" style="min-width: 150px;">
+                <input type="text" id="visualizer-search-query" placeholder="Ketik target..." style="padding: 8px 12px 8px 12px;">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Kecepatan:</span>
+              <input type="range" class="speed-slider" id="visualizer-speed" min="100" max="2000" value="800" step="100">
+              <span id="speed-label" style="font-size: 0.8rem; color: var(--text-muted); width: 45px;">800ms</span>
+            </div>
+
+            <div class="control-group">
+              <button class="btn btn-primary" id="btn-start-visualizer">Mulai</button>
+              <button class="btn btn-secondary" id="btn-reset-visualizer">Reset Data</button>
+            </div>
+          </div>
+
+          <!-- Stage (Visualizer) -->
+          <div class="visualizer-stage" id="visualizer-stage-area">
+            <!-- Dinamis dari JS -->
+          </div>
+
+          <!-- Log Console -->
+          <div class="visualizer-log">
+            <div class="log-title">Informasi Proses Algoritma</div>
+            <div id="visualizer-log-text">Pilih algoritma dan tekan "Mulai Simulasi" untuk melihat bagaimana komputer mengeksekusi instruksi baris demi baris secara visual.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. QUEUE & STACK PANE -->
+      <section id="queue-stack-pane" class="content-pane">
+        <div class="queue-stack-grid">
+          
+          <!-- Antrean (Queue) Panel -->
+          <div class="section-panel" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <h3>Antrean Reservasi Buku (FIFO)</h3>
+              </div>
+            </div>
+            
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">
+              Antrean reservasi memproses peminjam berdasarkan siapa yang memesan terlebih dahulu. Prinsip First-In First-Out (FIFO) diterapkan di sini.
+            </p>
+
+            <form id="queue-form" class="form-row" style="margin-bottom: 24px;" onsubmit="return false;">
+              <div class="search-input-wrapper" style="flex-grow: 1;">
+                <input type="text" id="queue-student-name" placeholder="Nama Mahasiswa/Peminjam" required>
+              </div>
+              <select class="custom-select" id="queue-book-select" style="flex-grow: 1;" required>
+                <!-- Opsi buku akan dimuat via JS -->
+              </select>
+              <button class="btn btn-primary" id="btn-enqueue">Tambahkan (Enqueue)</button>
+            </form>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+              <button class="btn btn-accent" id="btn-dequeue">Proses Reservasi Terdepan (Dequeue)</button>
+            </div>
+
+            <!-- Queue Visualization Area -->
+            <div class="queue-visual" id="queue-visual-container">
+              <!-- Elemen-elemen antrean dimuat dari JS -->
+            </div>
+          </div>
+
+          <!-- Tumpukan (Stack) Panel -->
+          <div class="section-panel" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H5V10h14v10zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <h3>Riwayat Transaksi Terakhir (Stack - LIFO)</h3>
+              </div>
+              <button class="btn btn-danger" id="btn-stack-undo">
+                <!-- Undo SVG icon -->
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                Batalkan Aksi (Undo)
+              </button>
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">
+              Tumpukan aksi mencatat semua peminjaman dan pengembalian buku. Tombol "Undo" akan mengambil aksi teratas (Last-In First-Out) dan membatalkannya di database perpustakaan.
+            </p>
+
+            <!-- Stack Visualization Area -->
+            <div class="stack-visual" id="stack-visual-container">
+              <!-- Elemen-elemen tumpukan dimuat dari JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. CATEGORY TREE PANE -->
+      <section id="category-tree-pane" class="content-pane">
+        <div class="section-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <h3>Pohon Kategori Buku (Tree Hierarchy)</h3>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Delay:</span>
+              <input type="range" class="speed-slider" id="tree-speed" min="200" max="3000" value="1000" step="100">
+              <span id="tree-speed-label" style="font-size: 0.8rem; color: var(--text-muted); width: 45px;">1000ms</span>
+              <button class="btn btn-primary" id="btn-start-dfs">Mulai</button>
+            </div>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px;">
+            Struktur data pohon (Tree) merepresentasikan klasifikasi materi buku. Penelusuran Depth First Search (DFS) akan mengunjungi cabang terdalam terlebih dahulu sebelum berpindah ke cabang lainnya.
+          </p>
+
+          <!-- Tree Stage -->
+          <div class="tree-visual-panel" id="tree-visual-panel-area">
+            <!-- Representasi grafis pohon akan di-render di sini -->
+          </div>
+
+          <!-- Traversal Path Output -->
+          <div class="visualizer-log" style="margin-top: 24px; border-left-color: var(--secondary);">
+            <div class="log-title">Urutan Kunjungan DFS (Traversal Path)</div>
+            <div id="tree-traversal-log" style="font-weight: 700; color: #a855f7;">
+              Klik tombol "Mulai" untuk melihat urutan traversal.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- Modal Tambah Buku -->
+  <div class="modal-overlay" id="add-book-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Formulir Buku Baru</h3>
+        <button class="close-modal-btn" id="btn-close-add-modal">&times;</button>
+      </div>
+      <form id="add-book-form">
+        <div class="form-group">
+          <label for="add-book-id">ID Buku (Angka Unik)</label>
+          <input type="number" id="add-book-id" required placeholder="Contoh: 109">
+        </div>
+        <div class="form-group">
+          <label for="add-book-title">Judul Buku</label>
+          <input type="text" id="add-book-title" required placeholder="Contoh: Belajar Python Praktis">
+        </div>
+        <div class="form-group">
+          <label for="add-book-author">Penulis</label>
+          <input type="text" id="add-book-author" required placeholder="Contoh: Guido van Rossum">
+        </div>
+        <div class="form-group">
+          <label for="add-book-year">Tahun Terbit</label>
+          <input type="number" id="add-book-year" required placeholder="Contoh: 2020">
+        </div>
+        <div class="form-group">
+          <label for="add-book-category">Kategori Utama</label>
+          <select id="add-book-category" required>
+            <option value="Komputer">Komputer</option>
+            <option value="Fiksi">Fiksi</option>
+            <option value="Sains">Sains</option>
+            <option value="Sejarah">Sejarah</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="add-book-isbn">ISBN</label>
+          <input type="text" id="add-book-isbn" required placeholder="Contoh: 978-602-0000-00-0">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-add-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Buku</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="books.js"></script>
+  <script src="algorithms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
